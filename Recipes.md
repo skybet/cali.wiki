@@ -74,3 +74,6 @@ func init() {
 	task.AddBind(netRcBind)
 }
 ```
+
+### Launch sidekick data container
+TODO. I think this should be doable. —Lucy
