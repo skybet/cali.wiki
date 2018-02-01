@@ -1,0 +1,1 @@
+![Cali, the Meowmaid](https://raw.githubusercontent.com/skybet/cali/master/docs/cali.png)
