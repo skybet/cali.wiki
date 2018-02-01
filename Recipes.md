@@ -1,3 +1,5 @@
+There are some clever things you can do with Cali commands beyond the basic running of containers, and this wiki page is a growing collection of these.  Contributions to this wiki are welcome.
+
 ### Set entrypoint
 
 Setting the entrypoint in a Docker image makes the image run the given command, taking any additional parameters as flags for that command.  Docker images provided by the community frequently don't use entrypoints like this, so we often build our own Docker images on top of the community ones with an entrypoint set.
