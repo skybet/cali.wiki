@@ -30,3 +30,22 @@ func init() {
 	})
 }
 ```
+
+### Global flags
+
+cali.CLI is also a cali.Command, which means you can set global flags for all commands to be able to use.
+
+```go
+var (
+    // Define this here, then all other files in cmd can add subcommands to it
+    cli = cali.NewCli("lucli")
+)
+
+func init() {
+    cli.SetShort("Example CLI tool")
+    cli.SetLong("A nice long description of what your tool actually does")
+
+    cli.Flags().StringP("bob", "r", "default", "Which bob should we use?")
+    cli.BindFlags()
+}
+```
