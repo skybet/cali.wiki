@@ -51,3 +51,26 @@ func init() {
     cli.BindFlags()
 }
 ```
+
+### Mount volumes
+
+It's really useful to be able to mount the user's dotfiles inside the containers you are using.  So here's how you can mount the .netrc file for container applications to use.
+
+```go
+import "path"
+import "os/user"
+func init() {
+	u, err := user.Current()
+	if err != nil {
+		log.Fatalf("Failed to find uid for user: %s", err)
+	}
+
+	// Mount ~/.netrc for authentication
+	netRc := path.Join(u.HomeDir, ".netrc")
+	netRcBind, err := task.Bind(netRc, "/root/.netrc")
+	if err != nil {
+		log.Fatalf("Unable to bind ~/.netrc: %s", err)
+	}
+	task.AddBind(netRcBind)
+}
+```
